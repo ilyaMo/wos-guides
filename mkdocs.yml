@@ -53,10 +53,9 @@ nav:
   - Главная: index.md
   - Ивенты:
       - Обзор всех ивентов: ивенты.md
-      - Медвежья ловушка ↗: https://ilyamo.github.io/wos-guides/bear-hunt.html
-      - "Мишка: памятка альянса ↗": https://ilyamo.github.io/wos-guides/bear.html
-      - Битва за литейную ↗: https://ilyamo.github.io/wos-guides/foundry.html
-      - Захват форта ↗: https://ilyamo.github.io/wos-guides/fortress.html
+      - Медвежья ловушка: медвежья-ловушка.md
+      - Битва за литейную: битва-за-литейную.md
+      - Захват форта: захват-форта.md
       - Рудник ледяного огня: рудник-ледяного-огня.md
       - Зимняя осада: зимняя-осада.md
       - Битва в Каньоне: месть-в-каньоне.md
@@ -69,6 +68,5 @@ nav:
   - Магазины:
       - Что покупать: магазины.md
       - Выгода по событиям: выгода-по-событиям.md
-      - Таблица выгоды ↗: https://ilyamo.github.io/wos-guides/shops.html
   - Справочник:
       - Термины: термины.md
