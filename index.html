@@ -185,7 +185,7 @@ const crumb = document.getElementById('crumb');
 
 function label(i) { return (i.num ? `<span class="num">${i.num}</span>` : '') + i.name; }
 
-nav.innerHTML = `<a class="brand" href="#">Гайды Белой мглы<small>государство 75</small></a>` +
+nav.innerHTML = `<a class="brand" href="#">Гайды Белой мглы<small>государство 75</small></a><a class="item" href="wiki/">📚 Вики (все статьи)</a>` +
   GROUPS.map(g => `<div class="group">${g.title}</div>` +
     g.items.map(i => `<a class="item" href="#${encodeURIComponent(i.id)}" data-id="${i.id}">${label(i)}</a>`).join('')
   ).join('');
@@ -198,7 +198,7 @@ function home() {
   view.innerHTML = `<header class="home">
       <div class="eyebrow">Белая мгла: выживание · государство 75</div>
       <h1 class="title">Все гайды в одном месте</h1>
-      <p class="lede">Ивенты альянса и справочник по событиям и магазинам. Меню слева — на телефоне кнопка «Гайды» вверху.</p>
+      <p class="lede">Ивенты альянса и справочник по событиям и магазинам. Меню слева — на телефоне кнопка «Гайды» вверху. Все статьи с поиском — в <a href="wiki/">вики</a>: топка и кристаллы, герои, питомцы, эксперты, термины.</p>
     </header>` +
     GROUPS.map(g => `<div class="home"><h2>${g.title}</h2><div class="cards">` +
       g.items.map(i => `<a class="card" href="#${encodeURIComponent(i.id)}">${i.num ? `<span class="num">${i.num}</span>` : ''}<b>${i.name}</b>${i.note ? `<span>${i.note}</span>` : ''}</a>`).join('') +

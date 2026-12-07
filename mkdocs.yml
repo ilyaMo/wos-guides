@@ -1,0 +1,74 @@
+site_name: Вики Белой мглы
+site_description: "Гайды по «Белая мгла: выживание» (Whiteout Survival), государство 75"
+site_url: https://ilyamo.github.io/wos-guides/wiki/
+docs_dir: md
+site_dir: wiki
+use_directory_urls: true
+
+theme:
+  name: material
+  language: ru
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle: {icon: material/weather-sunny, name: Светлая тема}
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: cyan
+      toggle: {icon: material/weather-night, name: Тёмная тема}
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.highlight
+    - toc.follow
+    - content.tabs.link
+
+plugins:
+  - search:
+      lang: ru
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - tables
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+
+validation:
+  links:
+    not_found: info
+
+nav:
+  - Главная: index.md
+  - Ивенты:
+      - Обзор всех ивентов: ивенты.md
+      - Медвежья ловушка ↗: https://ilyamo.github.io/wos-guides/bear-hunt.html
+      - "Мишка: памятка альянса ↗": https://ilyamo.github.io/wos-guides/bear.html
+      - Битва за литейную ↗: https://ilyamo.github.io/wos-guides/foundry.html
+      - Захват форта ↗: https://ilyamo.github.io/wos-guides/fortress.html
+      - Рудник ледяного огня: рудник-ледяного-огня.md
+      - Зимняя осада: зимняя-осада.md
+      - Битва в Каньоне: месть-в-каньоне.md
+      - Безумный Джо: безумный-джо.md
+  - Развитие:
+      - Топка и огненные кристаллы: топка-и-кристаллы.md
+      - "Герои: поколения и оружие": герои.md
+      - Питомцы: питомцы.md
+      - Рассветная академия и эксперты: рассветная-академия.md
+  - Магазины:
+      - Что покупать: магазины.md
+      - Выгода по событиям: выгода-по-событиям.md
+      - Таблица выгоды ↗: https://ilyamo.github.io/wos-guides/shops.html
+  - Справочник:
+      - Термины: термины.md
