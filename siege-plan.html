@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зимняя осада 12.12: приказ для VII</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --glacier:#0E2A47; --deep:#091E35; --frost:#DCEBF5; --ice:#7FB8DA;
+  --ours:#2F6FE0; --enemy:#E0484F; --gold:#F5C542; --muted:#9DB6CC;
+  --panel:rgba(220,235,245,.06); --line:rgba(127,184,218,.28);
+}
+*{box-sizing:border-box}
+html{background:var(--deep)}
+body{margin:0;color:var(--frost);font:400 17px/1.55 "Golos Text",system-ui,sans-serif;
+  background:radial-gradient(120% 60% at 50% -10%,#1B4A78 0%,var(--glacier) 45%,var(--deep) 100%) fixed;min-height:100vh}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 64px}
+h1,h2,h3,.vs-num,.time{font-family:"Russo One",sans-serif;font-weight:400;letter-spacing:.01em}
+a{color:var(--ice)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* VS banner */
+.vs{margin-top:8px}
+.vs-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.side small{display:block;color:var(--muted);font-size:14px}
+.side b{font-family:"Russo One",sans-serif;font-weight:400;font-size:22px}
+.side.them{text-align:right}
+.bar{position:relative;display:flex;height:34px;margin:10px 0 6px;border-radius:17px;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+.bar i{flex:1;display:flex;align-items:center;padding:0 14px;font-style:normal}
+.bar .us{background:linear-gradient(90deg,#1E4FB0,var(--ours))}
+.bar .th{background:linear-gradient(90deg,var(--enemy),#A82A33);justify-content:flex-end}
+.vs-num{font-size:18px}.vs-num::after{content:" ★";color:var(--gold)}
+.bar::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:4px;margin-left:-2px;background:var(--frost);border-radius:2px}
+.when{color:var(--muted);font-size:15px;margin:0}
+h1{font-size:30px;line-height:1.15;margin:26px 0 6px}
+.lead{margin:0 0 18px;color:var(--frost)}
+
+/* picker */
+.pick{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.pick label{display:block;font-weight:700;margin-bottom:8px}
+.pick input{width:100%;font:500 19px "Golos Text",sans-serif;color:var(--frost);background:var(--deep);
+  border:2px solid var(--ice);border-radius:12px;padding:12px 14px}
+.pick input::placeholder{color:#6F8CA6}
+.names{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;max-height:240px;overflow:auto}
+.names button{font:500 15px "Golos Text",sans-serif;color:var(--frost);background:rgba(47,111,224,.18);
+  border:1px solid rgba(47,111,224,.55);border-radius:999px;padding:6px 12px;cursor:pointer}
+.names button:hover{background:rgba(47,111,224,.38)}
+.names .none{color:var(--muted);font-size:15px}
+
+/* orders */
+#orders{margin-top:26px}
+.who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:6px}
+.who h2{font-size:28px;margin:0}
+.sq{color:var(--muted);font-size:15px}
+.sq b{color:var(--frost);font-weight:700}
+.note{color:var(--muted);font-size:15px;margin:4px 0 0}
+.change{font:500 15px "Golos Text",sans-serif;color:var(--ice);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.timeline{position:relative;margin-top:18px;padding-left:74px}
+.timeline::before{content:"";position:absolute;left:58px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.wave{position:relative;margin-bottom:26px}
+.time{position:absolute;left:-76px;top:2px;width:46px;text-align:right;font-size:16px;color:var(--ice)}
+.wave::before{content:"";position:absolute;left:-21px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--deep);border:3px solid var(--ice)}
+.wave h3{font-size:19px;margin:0}
+.wave .sub{color:var(--muted);font-size:14.5px;margin:2px 0 10px}
+.task{border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--panel);border-left:5px solid var(--muted)}
+.task.fin{border-left-color:#3FB56B}
+.task.brk{border-left-color:var(--enemy)}
+.verb{font-weight:700}
+.task.fin .verb{color:#6FD596}.task.brk .verb{color:#FF8A8F}.task.wait .verb{color:var(--ice)}
+.target{display:block;font-family:"Russo One",sans-serif;font-size:21px;line-height:1.2;margin:4px 0 2px;color:#FFD7D9}
+.where{color:var(--muted);font-size:14.5px}
+.how{margin:8px 0 0;font-size:16px}
+.hearts{color:var(--enemy);letter-spacing:2px;font-size:15px}
+.meter{margin:10px 0 2px}
+.meter .track{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#E0484F 0%,#F5C542 50%,#3FB56B 100%);opacity:.9}
+.meter .cut{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--frost);border-radius:2px}
+.meter .shade{position:absolute;top:0;bottom:0;right:0;background:rgba(9,30,53,.72);border-radius:0 5px 5px 0}
+.meter .lbl{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:4px}
+.mates{color:var(--muted);font-size:14.5px;margin-top:6px}
+
+/* rules + coordinator */
+section.more{margin-top:38px;border-top:1px solid var(--line);padding-top:8px}
+section.more h2{font-size:21px;margin:18px 0 8px}
+section.more ul{padding-left:20px;margin:0}
+section.more li{margin:6px 0}
+details{margin-top:12px;background:var(--panel);border-radius:14px;padding:4px 14px}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 16px}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+td.n{white-space:nowrap}
+.foot{color:var(--muted);font-size:14px;margin-top:30px}
+@media (max-width:460px){
+  body{font-size:16px} h1{font-size:25px}
+  .timeline{padding-left:22px}.timeline::before{left:6px}
+  .time{position:static;display:inline-block;width:auto;text-align:left;margin-bottom:2px}
+  .wave::before{left:-21px}
+}
+@media (prefers-reduced-motion:no-preference){
+  #orders.fresh .wave{animation:drop .35s ease-out both}
+  #orders.fresh .wave:nth-child(2){animation-delay:.08s}
+  #orders.fresh .wave:nth-child(3){animation-delay:.16s}
+  @keyframes drop{from{opacity:0;transform:translateY(6px)}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="vs" aria-label="Счёт звёзд перед боем">
+    <div class="vs-row">
+      <div class="side"><small>Государство 75</small><b>[VII] MIDGARD</b></div>
+      <div class="side them"><small>Государство 71</small><b>[BRO] Легенды</b></div>
+    </div>
+    <div class="bar"><i class="us"><span class="vs-num">186</span></i><i class="th"><span class="vs-num">186</span></i></div>
+    <p class="when">Бой: суббота 12.12, 03:00 МСК — воскресенье 13.12, 03:00 МСК</p>
+  </div>
+
+  <h1>Зимняя осада: кого бить твоими отрядами</h1>
+  <p class="lead">Найди свой ник — увидишь задачу на каждую волну: цель, сколько атак и кто бьёт её вместе с тобой.</p>
+
+  <div class="pick">
+    <label for="q">Твой ник</label>
+    <input id="q" type="search" placeholder="Начни вводить, например Bestman" autocomplete="off" spellcheck="false">
+    <div class="names" id="names" role="list"></div>
+  </div>
+
+  <div id="orders" aria-live="polite"></div>
+
+  <section class="more">
+    <h2>Как бить</h2>
+    <ul>
+      <li><b>Добиваешь</b> — цель слабее тебя или ей уже сбили мораль. Твоя победа снимает одно сердце.</li>
+      <li><b>Ломаешь</b> — цель сильнее тебя. Проигрывай спокойно: каждый твой проигрыш снижает ей мораль 100 → 90 → 80 → 70 → 65 → 60%, и её статы падают вместе с моралью.</li>
+      <li>Сердце снято — мораль цели снова 100%, ломка начинается заново. Отряд отдаёт звёзды, только когда потерял все сердца: начатую цель добивай до конца.</li>
+      <li>Атаки: 3 на старте и по одной каждые 2 часа, всего 10 на отряд. Копятся только до 17:00 субботы, в воскресенье утром заходить поздно.</li>
+      <li>Проиграл, когда добивал — попроси ещё одну ломку и повтори. Не берёшь цель дважды — напиши в чат альянса.</li>
+      <li>У#5 — пятое место в гарнизоне их Усиленной на экране разведки, Кр4#12 — двенадцатое место в их крепости 4. Список там идёт по силе.</li>
+      <li>Если после полной зачистки Кр4 Усиленная не откроется, R4/R5 скажут, какую крепость брать вместо неё.</li>
+    </ul>
+
+    <h2>Расклад сил</h2>
+    <table>
+      <tr><th>Крепость</th><th>[BRO]</th><th>Их Надзиратель</th><th>VII</th></tr>
+      <tr><td>Усиленная, 93★</td><td class="n">8,03 млрд</td><td>Dominic Toretto, 473 млн</td><td class="n">7,93 млрд</td></tr>
+      <tr><td>Крепость 2, 31★</td><td class="n">6,41 млрд</td><td>Руслан, 437 млн</td><td class="n">5,90 млрд</td></tr>
+      <tr><td>Крепость 3, 31★</td><td class="n">6,41 млрд</td><td>Dominic Toretto о2, 382 млн</td><td class="n">5,94 млрд</td></tr>
+      <tr><td>Крепость 4, 31★</td><td class="n">6,42 млрд</td><td>Еремей001, 357 млн</td><td class="n">5,79 млрд</td></tr>
+    </table>
+
+    <details>
+      <summary>Все цели — для координатора</summary>
+      <div id="coord"></div>
+    </details>
+
+    <p class="foot">Гарнизоны переписаны с экрана разведки 11.12.2026, сумма силы каждой крепости сверена с игрой. Отряд добивает, если он сильнее цели с запасом 10% с учётом её морали; ломок на одно сердце не больше пяти. Сила — ориентир, а не гарантия: после первых боёв план правится по отчётам. Механика ивента — в <a href="wiki/зимняя-осада/">вики</a>.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+const D={"pl":{"Vitamortali":{"sq":[[1,409],[2,340]],"w":{"1":[[1,"fin","Кр4#1 Еремей001",0]],"2":[[2,"fin","У#4 NEON",0]],"3":[[2,"fin","Кр3#8 Бич57",0]]}},"yo-yo-yra":{"sq":[[1,391],[2,310]],"w":{"1":[],"2":[[1,"fin","У#1 Dominic Toretto",3],[2,"fin","У#7 Qumok",0]],"3":[[2,"fin","Кр3#7 Альфика",0]]}},"Вито":{"sq":[[1,386],[2,303]],"w":{"1":[[1,"fin","Кр4#2 O(ник?)",0]],"2":[[1,"fin","У#2 Руслан",1],[2,"fin","У#6 Gravedigga",1]],"3":[[2,"fin","Кр3#6 AURA",0]]}},"ГОРНЯК?":{"sq":[[1,313],[2,265]],"w":{"1":[[2,"fin","Кр4#7 Laksi",0]],"2":[[1,"fin","У#8 МОРЯК",0],[2,"fin","У#25 Qumok",0]],"3":[[1,"fin","Кр3#2 СпУщЕнычСыРный",1]]}},"Тайфун":{"sq":[[1,297],[2,222]],"w":{"1":[],"2":[[1,"fin","У#5 Анастаська",1]],"3":[[1,"fin","Кр3#5 Gravedigga",0],[2,"fin","Кр3#19 Юлька",0]]}},"Bestman":{"sq":[[1,277],[2,221]],"w":{"1":[[2,"fin","Кр4#19 МагизЯ",0]],"2":[[1,"fin","У#10 фанат Алакея",1]],"3":[[1,"fin","Кр2#4 NEON",0],[2,"fin","Кр2#17 Laksi",0]]}},"Kira":{"sq":[[1,275],[2,211]],"w":{"1":[],"2":[[1,"fin","У#9 Артемыч",1]],"3":[[1,"fin","Кр2#3 герда",0],[2,"fin","Кр3#11 KATRAN",1]]}},"АТТИЛА":{"sq":[[1,266],[2,237]],"w":{"1":[[2,"fin","Кр4#11 PiNaXy",0]],"2":[[1,"fin","У#27 Niko 164",0]],"3":[[1,"fin","Кр3#4 BAD RUSSIAN",0],[2,"fin","Кр2#11 plohoyparen",0]]}},"CAPO?":{"sq":[[1,265],[2,207]],"w":{"1":[],"2":[[1,"fin","У#26 ESCANOR",0]],"3":[[1,"fin","Кр3#3 Ловик",0],[2,"fin","Кр3#14 _нЕжностЬ_",1]]}},"Иероглифы?":{"sq":[[1,263],[2,206]],"w":{"1":[[1,"fin","Кр4#3 сладкая гадость",0],[2,"fin","Кр4#22 Бич57",0]],"2":[[1,"fin","У#24 Юлька",1]],"3":[[2,"fin","Кр3#25 Крякен",0]]}},"Цвай Хандер":{"sq":[[1,261],[2,209]],"w":{"1":[[1,"fin","Кр4#6 Ловик",0]],"2":[[1,"fin","У#19 Niko 164",1]],"3":[[2,"fin","Кр2#13 CHAPPIE",1]]}},"Aragorn":{"sq":[[1,260],[2,214]],"w":{"1":[[1,"fin","Кр4#4 Nill66",0],[2,"fin","Кр4#20 Erida",0]],"2":[[1,"fin","У#17 Анастаська",1]],"3":[[2,"fin","Кр2#10 dimon_smp",1]]}},"Miu-Miu":{"sq":[[1,260],[2,209]],"w":{"1":[[1,"fin","Кр4#5 BASON",0]],"2":[[1,"fin","У#13 CHAPPIE",1]],"3":[[2,"fin","Кр3#13 _Морозко_",1]]}},"Mister Smith":{"sq":[[1,255],[2,212]],"w":{"1":[],"2":[[1,"fin","У#14 ВанХельсинг",1]],"3":[[1,"fin","Кр2#5 Артемыч",0],[2,"fin","Кр3#12 Nill66",1]]}},"ART":{"sq":[[1,254],[2,205]],"w":{"1":[],"2":[[1,"fin","У#15 _нЕжностЬ_",1]],"3":[[1,"fin","Кр2#6 dimon_smp",0],[2,"fin","Кр2#24 KATRAN",0]]}},"KeroOk":{"sq":[[1,253],[2,202]],"w":{"1":[],"2":[[1,"fin","У#16 HERENPUR",1]],"3":[[1,"fin","Кр2#7 Strannik",0],[2,"fin","Кр3#27 ИринаНСК",0]]}},"Тюмень72":{"sq":[[1,248],[2,205]],"w":{"1":[],"2":[[1,"fin","У#22 FreeGen",1]],"3":[[1,"fin","Кр2#9 МОРЯК",0],[2,"fin","Кр3#24 Bombovaya",0]]}},"karamelka":{"sq":[[1,247],[2,207]],"w":{"1":[],"2":[[1,"fin","У#21 Ветрогон",1]],"3":[[1,"fin","Кр2#8 фанат Алакея",0],[2,"fin","Кр2#23 RERETIK",0]]}},"отшельник":{"sq":[[1,245],[2,209]],"w":{"1":[[1,"fin","Кр4#9 злая гипертония",0]],"2":[[1,"fin","У#11 сладкая гадость",2]],"3":[[2,"fin","Кр2#22 Щипач",0]]}},"Оля":{"sq":[[1,242],[2,198]],"w":{"1":[[1,"fin","Кр4#10 Артур777",0]],"2":[[1,"fin","У#23 DeD",1]],"3":[[2,"fin","Кр2#19 Selesta",1]]}},"Егор Евгеньевич":{"sq":[[1,240],[2,187]],"w":{"1":[[1,"fin","Кр4#13 герда",0]],"2":[[1,"fin","У#12 Strannik",2]],"3":[]}},"клэнси":{"sq":[[1,233],[2,192]],"w":{"1":[[1,"fin","Кр4#12 Helen",0]],"2":[],"3":[[1,"fin","Кр2#12 Helen",0]]}},"Almaznyj":{"sq":[[1,229],[2,191]],"w":{"1":[],"2":[],"3":[[1,"fin","Кр2#14 ooops",0]]}},"Владыка Вьюги":{"sq":[[1,228],[2,201]],"w":{"1":[[2,"fin","Кр4#27 Алакей",0]],"2":[[1,"fin","У#28 Bombovaya",0]],"3":[[1,"fin","Кр3#15 Елена",0],[2,"fin","Кр2#26 Йван Васильевич",0]]}},"Shira":{"sq":[[1,226],[2,183]],"w":{"1":[[1,"fin","Кр4#15 Сила воли",0]],"2":[[1,"fin","У#29 ВанХельсинг",0]],"3":[]}},"Лесник":{"sq":[[1,225],[2,177]],"w":{"1":[[1,"fin","Кр4#16 ESCANOR",0]],"2":[],"3":[[1,"fin","Кр3#16 AURA",0],[2,"fin","Кр2#28 Skif_love",1]]}},"САЯМАТ":{"sq":[[1,224],[2,196]],"w":{"1":[],"2":[],"3":[[1,"fin","Кр2#16 Аннушка_G",0],[2,"fin","Кр3#20 Альфика",1]]}},"Ибрахим":{"sq":[[1,224],[2,173]],"w":{"1":[[1,"fin","Кр4#17 Иволга",0]],"2":[],"3":[[1,"fin","Кр3#18 Ветрогон",0],[2,"brk","Кр2#19 Selesta",3],[2,"brk","Кр3#20 Альфика",5],[2,"brk","Кр2#20 BASON",2]]}},"Borz95":{"sq":[[1,252],[2,221]],"w":{"1":[[2,"fin","Кр4#18 mdmaboyl",0],[1,"fin","Кр4#8 Вадя",0]],"2":[[1,"fin","У#18 СпУщЕнычСыРный",1]],"3":[[2,"fin","Кр3#9 HERENPUR",1]]}},"Alaska":{"sq":[[1,216],[2,186]],"w":{"1":[],"2":[[1,"fin","У#30 Legenda 225",0]],"3":[[1,"fin","Кр3#10 DeD",1]]}},"Гудок":{"sq":[[1,209],[2,181]],"w":{"1":[],"2":[],"3":[[1,"fin","Кр3#23 plohoyparen",0]]}},"dopdp":{"sq":[[1,203],[2,171]],"w":{"1":[],"2":[],"3":[[1,"fin","Кр2#15 (ник?)",1],[2,"brk","Кр3#14 _нЕжностЬ_",3],[2,"brk","Кр2#15 (ник?)",5],[2,"brk","Кр3#17 Артур777",2]]}},"UnO_DoS_TreS":{"sq":[[1,201],[2,168]],"w":{"1":[[1,"fin","Кр4#25 Кукурики",0]],"2":[[2,"brk","У#21 Ветрогон",3],[2,"brk","У#22 FreeGen",5],[2,"brk","У#23 DeD",2]],"3":[[1,"fin","Кр3#21 BAD RUSSIAN",1]]}},"Olanika":{"sq":[[1,193],[2,172]],"w":{"1":[[1,"fin","Кр4#30 Юбьти",0]],"2":[],"3":[[1,"fin","Кр3#29 mdmaboyl",0],[2,"brk","Кр3#17 Артур777",3],[2,"brk","Кр2#18 (ник?)",5],[2,"brk","Кр2#19 Selesta",2]]}},"COSMO?":{"sq":[[1,191]],"w":{"1":[],"2":[],"3":[]}},"Ekaterina05":{"sq":[[1,190]],"w":{"1":[],"2":[],"3":[]}},"Andreyka":{"sq":[[1,187],[2,187]],"w":{"1":[],"2":[],"3":[]}},"SPL174":{"sq":[[1,182],[2,173]],"w":{"1":[],"2":[],"3":[[2,"brk","Кр2#20 BASON",3],[2,"brk","Кр3#21 BAD RUSSIAN",5],[2,"brk","Кр2#27 Елена",2]]}},"Светочка":{"sq":[[1,187],[2,179]],"w":{"1":[],"2":[],"3":[]}},"Муха":{"sq":[[1,159],[2,176]],"w":{"1":[],"2":[[1,"brk","У#1 Dominic Toretto",10]],"3":[[2,"fin","Кр3#28 (ник?)",1]]}},"Tila":{"sq":[[1,174]],"w":{"1":[],"2":[],"3":[]}},"Мангуст":{"sq":[[1,171]],"w":{"1":[],"2":[],"3":[[1,"brk","Кр3#13 _Морозко_",3],[1,"brk","Кр2#13 CHAPPIE",5],[1,"brk","Кр3#14 _нЕжностЬ_",2]]}},"бобр":{"sq":[[1,195],[2,170]],"w":{"1":[[1,"fin","Кр4#29 macarona",0]],"2":[],"3":[[2,"brk","Кр3#11 KATRAN",3],[2,"brk","Кр3#12 Nill66",5],[2,"brk","Кр3#13 _Морозко_",2],[1,"fin","Кр2#20 BASON",1]]}},"Scorpi":{"sq":[[1,168]],"w":{"1":[],"2":[[1,"brk","У#15 _нЕжностЬ_",3],[1,"brk","У#16 HERENPUR",5],[1,"brk","У#17 Анастаська",2]],"3":[]}},"Casablanca":{"sq":[[1,190],[2,165]],"w":{"1":[],"2":[[2,"brk","У#9 Артемыч",3],[2,"brk","У#10 фанат Алакея",5],[2,"brk","У#11 сладкая гадость",2]],"3":[]}},"Алі":{"sq":[[1,164]],"w":{"1":[],"2":[[1,"brk","У#5 Анастаська",3],[1,"brk","У#6 Gravedigga",5],[1,"brk","У#9 Артемыч",2]],"3":[]}},"Джоури":{"sq":[[1,162]],"w":{"1":[],"2":[[1,"brk","У#2 Руслан",3],[1,"brk","У#3 Еремей001",5],[1,"brk","У#5 Анастаська",2]],"3":[]}},"Roma07":{"sq":[[1,333],[2,245]],"w":{"1":[[2,"fin","Кр4#14 FreeGen",0]],"2":[[1,"fin","У#3 Еремей001",1],[2,"fin","У#20 Selesta",1]],"3":[[1,"fin","Кр2#2 S",0]]}},"Апрелька":{"sq":[[1,215],[2,190]],"w":{"1":[[1,"fin","Кр4#21 Юбьти",0]],"2":[],"3":[[1,"fin","Кр2#21 _Морозко_",0]]}},"Коржик":{"sq":[[1,204],[2,166]],"w":{"1":[[1,"fin","Кр4#23 nelly",0]],"2":[[2,"brk","У#12 Strannik",8],[2,"brk","У#13 CHAPPIE",2]],"3":[[1,"fin","Кр3#17 Артур777",1]]}},"ATOM ENGINEER":{"sq":[[1,201],[2,167]],"w":{"1":[[1,"fin","Кр4#26 Сила воли",0]],"2":[[2,"brk","У#13 CHAPPIE",3],[2,"brk","У#14 ВанХельсинг",5],[2,"brk","У#15 _нЕжностЬ_",2]],"3":[[1,"fin","Кр2#25 Вадя",0]]}},"оДИГИо":{"sq":[[1,194]],"w":{"1":[],"2":[],"3":[[1,"fin","Кр3#30 Erida",0]]}},"Денис777555":{"sq":[[1,189]],"w":{"1":[],"2":[],"3":[]}},"VeRonica":{"sq":[[1,186],[2,168]],"w":{"1":[],"2":[[2,"brk","У#17 Анастаська",3],[2,"brk","У#18 СпУщЕнычСыРный",5],[2,"brk","У#19 Niko 164",2]],"3":[]}},"NoMersy":{"sq":[[1,184]],"w":{"1":[],"2":[],"3":[]}},"Стон соседки":{"sq":[[1,176]],"w":{"1":[],"2":[],"3":[[1,"fin","Кр2#29 VITA",1]]}},"Феникс":{"sq":[[1,174]],"w":{"1":[],"2":[],"3":[]}},"MANDARIN":{"sq":[[1,212],[2,174]],"w":{"1":[],"2":[],"3":[[2,"brk","Кр2#27 Елена",3],[2,"brk","Кр2#28 Skif_love",5],[2,"brk","Кр3#28 (ник?)",2],[1,"fin","Кр3#22 злая гипертония",0]]}},"witch":{"sq":[[1,168]],"w":{"1":[],"2":[[1,"brk","У#19 Niko 164",3],[1,"brk","У#20 Selesta",5],[1,"brk","У#21 Ветрогон",2]],"3":[]}},"1Victory1":{"sq":[[1,166]],"w":{"1":[],"2":[[1,"brk","У#11 сладкая гадость",8],[1,"brk","У#12 Strannik",2]],"3":[]}},"IZI":{"sq":[[1,201],[2,179]],"w":{"1":[[1,"fin","Кр4#24 macarona",0]],"2":[],"3":[[1,"fin","Кр3#26 NoobSaibot",0],[2,"fin","Кр2#27 Елена",1]]}},"RONYA":{"sq":[[1,198],[2,169]],"w":{"1":[[1,"fin","Кр4#28 ooops",0]],"2":[],"3":[[1,"fin","Кр2#18 (ник?)",1],[2,"brk","Кр3#2 СпУщЕнычСыРный",3],[2,"brk","Кр3#9 HERENPUR",5],[2,"brk","Кр3#10 DeD",2]]}},"ЁжикЖенисьНаМне":{"sq":[[1,193]],"w":{"1":[],"2":[],"3":[[1,"fin","Кр2#30 Аннушка_G",0]]}},"Xx_Luciferxx":{"sq":[[1,187],[2,184]],"w":{"1":[],"2":[],"3":[]}},"Армагеддон":{"sq":[[1,182]],"w":{"1":[],"2":[],"3":[]}},"Sexbonni":{"sq":[[1,168],[2,182]],"w":{"1":[],"2":[[1,"brk","У#23 DeD",3],[1,"brk","У#24 Юлька",5]],"3":[[1,"brk","Кр3#2 СпУщЕнычСыРный",2]]}},"Veritas":{"sq":[[1,180]],"w":{"1":[],"2":[],"3":[]}},"Svetlana":{"sq":[[1,174]],"w":{"1":[],"2":[],"3":[[1,"brk","Кр3#28 (ник?)",3],[1,"brk","Кр2#29 VITA",5]]}},"НаННи":{"sq":[[1,169]],"w":{"1":[],"2":[],"3":[[1,"brk","Кр3#10 DeD",3],[1,"brk","Кр2#10 dimon_smp",5],[1,"brk","Кр3#11 KATRAN",2]]}},"АРЛЕКИНО":{"sq":[[2,161]],"w":{"1":[],"2":[[2,"brk","У#1 Dominic Toretto",8],[2,"brk","У#2 Руслан",2]],"3":[]}}},"t":{"У#1 Dominic Toretto":{"f":"У","r":1,"n":"Dominic Toretto","p":473,"h":6,"fin":"yo-yo-yra о1","k":3,"brk":[["АРЛЕКИНО о2",8],["Муха о1",10]]},"У#2 Руслан":{"f":"У","r":2,"n":"Руслан","p":353,"h":5,"fin":"Вито о1","k":1,"brk":[["Джоури о1",3],["АРЛЕКИНО о2",2]]},"У#3 Еремей001":{"f":"У","r":3,"n":"Еремей001","p":329,"h":5,"fin":"Roma07 о1","k":1,"brk":[["Джоури о1",5]]},"У#4 NEON":{"f":"У","r":4,"n":"NEON","p":295,"h":5,"fin":"Vitamortali о2","k":0,"brk":[]},"У#5 Анастаська":{"f":"У","r":5,"n":"Анастаська","p":294,"h":5,"fin":"Тайфун о1","k":1,"brk":[["Алі о1",3],["Джоури о1",2]]},"У#6 Gravedigga":{"f":"У","r":6,"n":"Gravedigga","p":294,"h":5,"fin":"Вито о2","k":1,"brk":[["Алі о1",5]]},"У#7 Qumok":{"f":"У","r":7,"n":"Qumok","p":278,"h":5,"fin":"yo-yo-yra о2","k":0,"brk":[]},"У#8 МОРЯК":{"f":"У","r":8,"n":"МОРЯК","p":277,"h":5,"fin":"ГОРНЯК? о1","k":0,"brk":[]},"У#9 Артемыч":{"f":"У","r":9,"n":"Артемыч","p":277,"h":5,"fin":"Kira о1","k":1,"brk":[["Casablanca о2",3],["Алі о1",2]]},"У#10 фанат Алакея":{"f":"У","r":10,"n":"фанат Алакея","p":276,"h":5,"fin":"Bestman о1","k":1,"brk":[["Casablanca о2",5]]},"У#11 сладкая гадость":{"f":"У","r":11,"n":"сладкая гадость","p":276,"h":5,"fin":"отшельник о1","k":2,"brk":[["Casablanca о2",2],["1Victory1 о1",8]]},"У#12 Strannik":{"f":"У","r":12,"n":"Strannik","p":271,"h":5,"fin":"Егор Евгеньевич о1","k":2,"brk":[["Коржик о2",8],["1Victory1 о1",2]]},"У#13 CHAPPIE":{"f":"У","r":13,"n":"CHAPPIE","p":260,"h":5,"fin":"Miu-Miu о1","k":1,"brk":[["Коржик о2",2],["ATOM ENGINEER о2",3]]},"У#14 ВанХельсинг":{"f":"У","r":14,"n":"ВанХельсинг","p":256,"h":5,"fin":"Mister Smith о1","k":1,"brk":[["ATOM ENGINEER о2",5]]},"У#15 _нЕжностЬ_":{"f":"У","r":15,"n":"_нЕжностЬ_","p":256,"h":5,"fin":"ART о1","k":1,"brk":[["Scorpi о1",3],["ATOM ENGINEER о2",2]]},"У#16 HERENPUR":{"f":"У","r":16,"n":"HERENPUR","p":255,"h":5,"fin":"KeroOk о1","k":1,"brk":[["Scorpi о1",5]]},"У#17 Анастаська":{"f":"У","r":17,"n":"Анастаська","p":254,"h":5,"fin":"Aragorn о1","k":1,"brk":[["Scorpi о1",2],["VeRonica о2",3]]},"У#18 СпУщЕнычСыРный":{"f":"У","r":18,"n":"СпУщЕнычСыРный","p":252,"h":5,"fin":"Borz95 о1","k":1,"brk":[["VeRonica о2",5]]},"У#19 Niko 164":{"f":"У","r":19,"n":"Niko 164","p":251,"h":5,"fin":"Цвай Хандер о1","k":1,"brk":[["witch о1",3],["VeRonica о2",2]]},"У#20 Selesta":{"f":"У","r":20,"n":"Selesta","p":247,"h":5,"fin":"Roma07 о2","k":1,"brk":[["witch о1",5]]},"У#21 Ветрогон":{"f":"У","r":21,"n":"Ветрогон","p":247,"h":5,"fin":"karamelka о1","k":1,"brk":[["UnO_DoS_TreS о2",3],["witch о1",2]]},"У#22 FreeGen":{"f":"У","r":22,"n":"FreeGen","p":245,"h":5,"fin":"Тюмень72 о1","k":1,"brk":[["UnO_DoS_TreS о2",5]]},"У#23 DeD":{"f":"У","r":23,"n":"DeD","p":243,"h":5,"fin":"Оля о1","k":1,"brk":[["UnO_DoS_TreS о2",2],["Sexbonni о1",3]]},"У#24 Юлька":{"f":"У","r":24,"n":"Юлька","p":243,"h":5,"fin":"Иероглифы? о1","k":1,"brk":[["Sexbonni о1",5]]},"У#25 Qumok":{"f":"У","r":25,"n":"Qumok","p":240,"h":5,"fin":"ГОРНЯК? о2","k":0,"brk":[]},"У#26 ESCANOR":{"f":"У","r":26,"n":"ESCANOR","p":240,"h":5,"fin":"CAPO? о1","k":0,"brk":[]},"У#27 Niko 164":{"f":"У","r":27,"n":"Niko 164","p":239,"h":5,"fin":"АТТИЛА о1","k":0,"brk":[]},"У#28 Bombovaya":{"f":"У","r":28,"n":"Bombovaya","p":206,"h":5,"fin":"Владыка Вьюги о1","k":0,"brk":[]},"У#29 ВанХельсинг":{"f":"У","r":29,"n":"ВанХельсинг","p":205,"h":5,"fin":"Shira о1","k":0,"brk":[]},"У#30 Legenda 225":{"f":"У","r":30,"n":"Legenda 225","p":196,"h":5,"fin":"Alaska о1","k":0,"brk":[]},"Кр2#2 S":{"f":"2","r":2,"n":"S","p":283,"h":5,"fin":"Roma07 о1","k":0,"brk":[]},"Кр2#3 герда":{"f":"2","r":3,"n":"герда","p":235,"h":5,"fin":"Kira о1","k":0,"brk":[]},"Кр2#4 NEON":{"f":"2","r":4,"n":"NEON","p":232,"h":5,"fin":"Bestman о1","k":0,"brk":[]},"Кр2#5 Артемыч":{"f":"2","r":5,"n":"Артемыч","p":232,"h":5,"fin":"Mister Smith о1","k":0,"brk":[]},"Кр2#6 dimon_smp":{"f":"2","r":6,"n":"dimon_smp","p":230,"h":5,"fin":"ART о1","k":0,"brk":[]},"Кр2#7 Strannik":{"f":"2","r":7,"n":"Strannik","p":226,"h":5,"fin":"KeroOk о1","k":0,"brk":[]},"Кр2#8 фанат Алакея":{"f":"2","r":8,"n":"фанат Алакея","p":225,"h":5,"fin":"karamelka о1","k":0,"brk":[]},"Кр2#9 МОРЯК":{"f":"2","r":9,"n":"МОРЯК","p":220,"h":5,"fin":"Тюмень72 о1","k":0,"brk":[]},"Кр2#10 dimon_smp":{"f":"2","r":10,"n":"dimon_smp","p":215,"h":5,"fin":"Aragorn о2","k":1,"brk":[["НаННи о1",5]]},"Кр2#11 plohoyparen":{"f":"2","r":11,"n":"plohoyparen","p":214,"h":5,"fin":"АТТИЛА о2","k":0,"brk":[]},"Кр2#12 Helen":{"f":"2","r":12,"n":"Helen","p":211,"h":5,"fin":"клэнси о1","k":0,"brk":[]},"Кр2#13 CHAPPIE":{"f":"2","r":13,"n":"CHAPPIE","p":209,"h":5,"fin":"Цвай Хандер о2","k":1,"brk":[["Мангуст о1",5]]},"Кр2#14 ooops":{"f":"2","r":14,"n":"ooops","p":208,"h":5,"fin":"Almaznyj о1","k":0,"brk":[]},"Кр2#15 (ник?)":{"f":"2","r":15,"n":"(ник?)","p":204,"h":5,"fin":"dopdp о1","k":1,"brk":[["dopdp о2",5]]},"Кр2#16 Аннушка_G":{"f":"2","r":16,"n":"Аннушка_G","p":204,"h":5,"fin":"САЯМАТ о1","k":0,"brk":[]},"Кр2#17 Laksi":{"f":"2","r":17,"n":"Laksi","p":201,"h":5,"fin":"Bestman о2","k":0,"brk":[]},"Кр2#18 (ник?)":{"f":"2","r":18,"n":"(ник?)","p":198,"h":5,"fin":"RONYA о1","k":1,"brk":[["Olanika о2",5]]},"Кр2#19 Selesta":{"f":"2","r":19,"n":"Selesta","p":198,"h":5,"fin":"Оля о2","k":1,"brk":[["Ибрахим о2",3],["Olanika о2",2]]},"Кр2#20 BASON":{"f":"2","r":20,"n":"BASON","p":196,"h":5,"fin":"бобр о1","k":1,"brk":[["Ибрахим о2",2],["SPL174 о2",3]]},"Кр2#21 _Морозко_":{"f":"2","r":21,"n":"_Морозко_","p":191,"h":5,"fin":"Апрелька о1","k":0,"brk":[]},"Кр2#22 Щипач":{"f":"2","r":22,"n":"Щипач","p":188,"h":5,"fin":"отшельник о2","k":0,"brk":[]},"Кр2#23 RERETIK":{"f":"2","r":23,"n":"RERETIK","p":187,"h":5,"fin":"karamelka о2","k":0,"brk":[]},"Кр2#24 KATRAN":{"f":"2","r":24,"n":"KATRAN","p":186,"h":5,"fin":"ART о2","k":0,"brk":[]},"Кр2#25 Вадя":{"f":"2","r":25,"n":"Вадя","p":182,"h":5,"fin":"ATOM ENGINEER о1","k":0,"brk":[]},"Кр2#26 Йван Васильевич":{"f":"2","r":26,"n":"Йван Васильевич","p":182,"h":5,"fin":"Владыка Вьюги о2","k":0,"brk":[]},"Кр2#27 Елена":{"f":"2","r":27,"n":"Елена","p":180,"h":5,"fin":"IZI о2","k":1,"brk":[["MANDARIN о2",3],["SPL174 о2",2]]},"Кр2#28 Skif_love":{"f":"2","r":28,"n":"Skif_love","p":179,"h":5,"fin":"Лесник о2","k":1,"brk":[["MANDARIN о2",5]]},"Кр2#29 VITA":{"f":"2","r":29,"n":"VITA","p":177,"h":5,"fin":"Стон соседки о1","k":1,"brk":[["Svetlana о1",5]]},"Кр2#30 Аннушка_G":{"f":"2","r":30,"n":"Аннушка_G","p":175,"h":5,"fin":"ЁжикЖенисьНаМне о1","k":0,"brk":[]},"Кр3#2 СпУщЕнычСыРный":{"f":"3","r":2,"n":"СпУщЕнычСыРный","p":314,"h":5,"fin":"ГОРНЯК? о1","k":1,"brk":[["RONYA о2",3],["Sexbonni о1",2]]},"Кр3#3 Ловик":{"f":"3","r":3,"n":"Ловик","p":237,"h":5,"fin":"CAPO? о1","k":0,"brk":[]},"Кр3#4 BAD RUSSIAN":{"f":"3","r":4,"n":"BAD RUSSIAN","p":236,"h":5,"fin":"АТТИЛА о1","k":0,"brk":[]},"Кр3#5 Gravedigga":{"f":"3","r":5,"n":"Gravedigga","p":231,"h":5,"fin":"Тайфун о1","k":0,"brk":[]},"Кр3#6 AURA":{"f":"3","r":6,"n":"AURA","p":230,"h":5,"fin":"Вито о2","k":0,"brk":[]},"Кр3#7 Альфика":{"f":"3","r":7,"n":"Альфика","p":230,"h":5,"fin":"yo-yo-yra о2","k":0,"brk":[]},"Кр3#8 Бич57":{"f":"3","r":8,"n":"Бич57","p":226,"h":5,"fin":"Vitamortali о2","k":0,"brk":[]},"Кр3#9 HERENPUR":{"f":"3","r":9,"n":"HERENPUR","p":220,"h":5,"fin":"Borz95 о2","k":1,"brk":[["RONYA о2",5]]},"Кр3#10 DeD":{"f":"3","r":10,"n":"DeD","p":217,"h":5,"fin":"Alaska о1","k":1,"brk":[["НаННи о1",3],["RONYA о2",2]]},"Кр3#11 KATRAN":{"f":"3","r":11,"n":"KATRAN","p":213,"h":5,"fin":"Kira о2","k":1,"brk":[["бобр о2",3],["НаННи о1",2]]},"Кр3#12 Nill66":{"f":"3","r":12,"n":"Nill66","p":212,"h":5,"fin":"Mister Smith о2","k":1,"brk":[["бобр о2",5]]},"Кр3#13 _Морозко_":{"f":"3","r":13,"n":"_Морозко_","p":210,"h":5,"fin":"Miu-Miu о2","k":1,"brk":[["Мангуст о1",3],["бобр о2",2]]},"Кр3#14 _нЕжностЬ_":{"f":"3","r":14,"n":"_нЕжностЬ_","p":208,"h":5,"fin":"CAPO? о2","k":1,"brk":[["Мангуст о1",2],["dopdp о2",3]]},"Кр3#15 Елена":{"f":"3","r":15,"n":"Елена","p":205,"h":5,"fin":"Владыка Вьюги о1","k":0,"brk":[]},"Кр3#16 AURA":{"f":"3","r":16,"n":"AURA","p":204,"h":5,"fin":"Лесник о1","k":0,"brk":[]},"Кр3#17 Артур777":{"f":"3","r":17,"n":"Артур777","p":204,"h":5,"fin":"Коржик о1","k":1,"brk":[["Olanika о2",3],["dopdp о2",2]]},"Кр3#18 Ветрогон":{"f":"3","r":18,"n":"Ветрогон","p":203,"h":5,"fin":"Ибрахим о1","k":0,"brk":[]},"Кр3#19 Юлька":{"f":"3","r":19,"n":"Юлька","p":200,"h":5,"fin":"Тайфун о2","k":0,"brk":[]},"Кр3#20 Альфика":{"f":"3","r":20,"n":"Альфика","p":198,"h":5,"fin":"САЯМАТ о2","k":1,"brk":[["Ибрахим о2",5]]},"Кр3#21 BAD RUSSIAN":{"f":"3","r":21,"n":"BAD RUSSIAN","p":196,"h":5,"fin":"UnO_DoS_TreS о1","k":1,"brk":[["SPL174 о2",5]]},"Кр3#22 злая гипертония":{"f":"3","r":22,"n":"злая гипертония","p":191,"h":5,"fin":"MANDARIN о1","k":0,"brk":[]},"Кр3#23 plohoyparen":{"f":"3","r":23,"n":"plohoyparen","p":189,"h":5,"fin":"Гудок о1","k":0,"brk":[]},"Кр3#24 Bombovaya":{"f":"3","r":24,"n":"Bombovaya","p":185,"h":5,"fin":"Тюмень72 о2","k":0,"brk":[]},"Кр3#25 Крякен":{"f":"3","r":25,"n":"Крякен","p":184,"h":5,"fin":"Иероглифы? о2","k":0,"brk":[]},"Кр3#26 NoobSaibot":{"f":"3","r":26,"n":"NoobSaibot","p":182,"h":5,"fin":"IZI о1","k":0,"brk":[]},"Кр3#27 ИринаНСК":{"f":"3","r":27,"n":"ИринаНСК","p":181,"h":5,"fin":"KeroOk о2","k":0,"brk":[]},"Кр3#28 (ник?)":{"f":"3","r":28,"n":"(ник?)","p":177,"h":5,"fin":"Муха о2","k":1,"brk":[["MANDARIN о2",2],["Svetlana о1",3]]},"Кр3#29 mdmaboyl":{"f":"3","r":29,"n":"mdmaboyl","p":175,"h":5,"fin":"Olanika о1","k":0,"brk":[]},"Кр3#30 Erida":{"f":"3","r":30,"n":"Erida","p":174,"h":5,"fin":"оДИГИо о1","k":0,"brk":[]},"Кр4#1 Еремей001":{"f":"4","r":1,"n":"Еремей001","p":357,"h":6,"fin":"Vitamortali о1","k":0,"brk":[]},"Кр4#2 O(ник?)":{"f":"4","r":2,"n":"O(ник?)","p":350,"h":5,"fin":"Вито о1","k":0,"brk":[]},"Кр4#3 сладкая гадость":{"f":"4","r":3,"n":"сладкая гадость","p":239,"h":5,"fin":"Иероглифы? о1","k":0,"brk":[]},"Кр4#4 Nill66":{"f":"4","r":4,"n":"Nill66","p":236,"h":5,"fin":"Aragorn о1","k":0,"brk":[]},"Кр4#5 BASON":{"f":"4","r":5,"n":"BASON","p":233,"h":5,"fin":"Miu-Miu о1","k":0,"brk":[]},"Кр4#6 Ловик":{"f":"4","r":6,"n":"Ловик","p":233,"h":5,"fin":"Цвай Хандер о1","k":0,"brk":[]},"Кр4#7 Laksi":{"f":"4","r":7,"n":"Laksi","p":232,"h":5,"fin":"ГОРНЯК? о2","k":0,"brk":[]},"Кр4#8 Вадя":{"f":"4","r":8,"n":"Вадя","p":229,"h":5,"fin":"Borz95 о1","k":0,"brk":[]},"Кр4#9 злая гипертония":{"f":"4","r":9,"n":"злая гипертония","p":221,"h":5,"fin":"отшельник о1","k":0,"brk":[]},"Кр4#10 Артур777":{"f":"4","r":10,"n":"Артур777","p":219,"h":5,"fin":"Оля о1","k":0,"brk":[]},"Кр4#11 PiNaXy":{"f":"4","r":11,"n":"PiNaXy","p":214,"h":5,"fin":"АТТИЛА о2","k":0,"brk":[]},"Кр4#12 Helen":{"f":"4","r":12,"n":"Helen","p":210,"h":5,"fin":"клэнси о1","k":0,"brk":[]},"Кр4#13 герда":{"f":"4","r":13,"n":"герда","p":209,"h":5,"fin":"Егор Евгеньевич о1","k":0,"brk":[]},"Кр4#14 FreeGen":{"f":"4","r":14,"n":"FreeGen","p":209,"h":5,"fin":"Roma07 о2","k":0,"brk":[]},"Кр4#15 Сила воли":{"f":"4","r":15,"n":"Сила воли","p":205,"h":5,"fin":"Shira о1","k":0,"brk":[]},"Кр4#16 ESCANOR":{"f":"4","r":16,"n":"ESCANOR","p":204,"h":5,"fin":"Лесник о1","k":0,"brk":[]},"Кр4#17 Иволга":{"f":"4","r":17,"n":"Иволга","p":203,"h":5,"fin":"Ибрахим о1","k":0,"brk":[]},"Кр4#18 mdmaboyl":{"f":"4","r":18,"n":"mdmaboyl","p":200,"h":5,"fin":"Borz95 о2","k":0,"brk":[]},"Кр4#19 МагизЯ":{"f":"4","r":19,"n":"МагизЯ","p":199,"h":5,"fin":"Bestman о2","k":0,"brk":[]},"Кр4#20 Erida":{"f":"4","r":20,"n":"Erida","p":194,"h":5,"fin":"Aragorn о2","k":0,"brk":[]},"Кр4#21 Юбьти":{"f":"4","r":21,"n":"Юбьти","p":194,"h":5,"fin":"Апрелька о1","k":0,"brk":[]},"Кр4#22 Бич57":{"f":"4","r":22,"n":"Бич57","p":187,"h":5,"fin":"Иероглифы? о2","k":0,"brk":[]},"Кр4#23 nelly":{"f":"4","r":23,"n":"nelly","p":185,"h":5,"fin":"Коржик о1","k":0,"brk":[]},"Кр4#24 macarona":{"f":"4","r":24,"n":"macarona","p":183,"h":5,"fin":"IZI о1","k":0,"brk":[]},"Кр4#25 Кукурики":{"f":"4","r":25,"n":"Кукурики","p":182,"h":5,"fin":"UnO_DoS_TreS о1","k":0,"brk":[]},"Кр4#26 Сила воли":{"f":"4","r":26,"n":"Сила воли","p":181,"h":5,"fin":"ATOM ENGINEER о1","k":0,"brk":[]},"Кр4#27 Алакей":{"f":"4","r":27,"n":"Алакей","p":181,"h":5,"fin":"Владыка Вьюги о2","k":0,"brk":[]},"Кр4#28 ooops":{"f":"4","r":28,"n":"ooops","p":179,"h":5,"fin":"RONYA о1","k":0,"brk":[]},"Кр4#29 macarona":{"f":"4","r":29,"n":"macarona","p":177,"h":5,"fin":"бобр о1","k":0,"brk":[]},"Кр4#30 Юбьти":{"f":"4","r":30,"n":"Юбьти","p":175,"h":5,"fin":"Olanika о1","k":0,"brk":[]}}};
+const MOR=[100,90,80,70,65,60,55,50,45,40,35];
+const WAVES={
+ "1":{t:"03:00",h:"Волна 1. Дверь: их крепость 4",s:"Суббота 03:00–12:00. Зачищаем Кр4 полностью, это открывает их Усиленную."},
+ "2":{t:"12:00",h:"Волна 2. Их Усиленная",s:"Суббота 12:00–17:00. Каждый отряд там стоит 3★, Надзиратель 6★."},
+ "3":{t:"17:00",h:"Волна 3. Добор",s:"Суббота 17:00 — воскресенье 03:00. Новых атак уже нет, тратим остаток."}};
+const FN={"У":"Усиленная","2":"крепость 2","3":"крепость 3","4":"крепость 4"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const names=Object.keys(D.pl).sort((a,b)=>a.localeCompare(b,'ru',{sensitivity:'base'}));
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m==1&&h!=11?a:(m>=2&&m<=4&&(h<12||h>14)?b:c)};
+function meter(k){
+  const m=MOR[k];
+  return `<div class="meter" aria-hidden="true"><div class="track"><div class="shade" style="left:${m}%"></div><div class="cut" style="left:calc(${m}% - 1px)"></div></div>
+  <div class="lbl"><span>мораль 35%</span><span>сбить до ${m}%</span><span>100%</span></div></div>`;
+}
+function task(sq,a,t,x){
+  const T=D.t[t], where=`их ${FN[T.f]}, место ${T.r}, ${T.p} млн`, hearts='♥'.repeat(T.h);
+  if(a==="fin"){
+    let how = x===0
+      ? `Она слабее тебя — бей сразу. Одна атака снимает одно сердце: <b>${T.h} ${plural(T.h,'атака','атаки','атак')}</b>.`
+      : `Перед каждым твоим ударом ломатели проигрывают ей ${x} ${plural(x,'раз','раза','раз')}, мораль падает до ${MOR[x]}%. Тогда бьёшь ты и снимаешь сердце. Так ${T.h} ${plural(T.h,'раз','раза','раз')}: <b>${T.h} твоих ${plural(T.h,'атака','атаки','атак')}</b>.`;
+    const mates=T.brk.length?`<div class="mates">Ломают для тебя: ${T.brk.map(b=>esc(b[0])+' ('+b[1]+')').join(', ')}</div>`:'';
+    return `<div class="task fin"><span class="verb">Отряд ${sq} добивает</span><span class="target">${esc(T.n)}</span>
+      <span class="where">${where}</span> <span class="hearts" aria-label="${T.h} сердец">${hearts}</span>
+      <p class="how">${how}</p>${x?meter(x):''}${mates}</div>`;
+  }
+  return `<div class="task brk"><span class="verb">Отряд ${sq} ломает</span><span class="target">${esc(T.n)}</span>
+    <span class="where">${where}</span> <span class="hearts" aria-label="${T.h} сердец">${hearts}</span>
+    <p class="how">Отдай на неё <b>${x} ${plural(x,'атаку','атаки','атак')}</b>. Проигрывать нормально. Нужно ${T.k} ${plural(T.k,'проигрыш','проигрыша','проигрышей')} подряд перед каждым ударом добивающего, до морали ${MOR[T.k]}%: больше не надо.</p>
+    ${meter(T.k)}<div class="mates">Добивает: ${esc(T.fin)}</div></div>`;
+}
+function render(n,fresh){
+  const p=D.pl[n], o=$('orders');
+  if(!p){o.innerHTML='';return;}
+  let h=`<div class="who"><h2>${esc(n)}</h2><span class="sq">${p.sq.map(s=>`отряд ${s[0]}: <b>${s[1]} млн</b>`).join(', ')}</span>
+    <button class="change" type="button" id="chg">другой ник</button></div>`;
+  if(p.sq.length===1) h+=`<p class="note">В гарнизоне только один твой отряд. Если второй у тебя есть, он тоже атакует: ломай им ту же цель.</p>`;
+  h+='<div class="timeline">';
+  for(const w of ["1","2","3"]){
+    const W=WAVES[w], L=p.w[w];
+    h+=`<div class="wave"><span class="time">${W.t}</span><h3>${W.h}</h3><p class="sub">${W.s}</p>`;
+    if(!L.length) h+= w==="1"
+      ? `<div class="task wait"><span class="verb">Копишь атаки</span><p class="how">В эту волну своей цели нет. Атаки копятся до 10 и понадобятся в Усиленной.</p></div>`
+      : `<div class="task wait"><span class="verb">В запасе</span><p class="how">Своей цели нет. Держи атаки и добивай раненых, у кого 1–2 сердца, по команде R4/R5 в чате.</p></div>`;
+    for(const z of L) h+=task(...z);
+    h+='</div>';
+  }
+  o.innerHTML=h+'</div>';
+  o.classList.toggle('fresh',!!fresh);
+  $('chg').onclick=()=>{$('q').value='';list('');$('q').focus();window.scrollTo({top:$('q').getBoundingClientRect().top+scrollY-80})};
+}
+function choose(n){
+  $('q').value=n; list(n);
+  history.replaceState(null,'','#'+encodeURIComponent(n));
+  try{localStorage.setItem('siege-nick',n)}catch(e){}
+  render(n,true);
+  $('orders').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+function list(s){
+  s=s.trim().toLowerCase();
+  const m=names.filter(n=>n.toLowerCase().includes(s));
+  $('names').innerHTML = m.length
+    ? m.map(n=>`<button type="button" role="listitem">${esc(n)}</button>`).join('')
+    : `<span class="none">Такого ника нет в гарнизонах. Проверь написание или спроси R4/R5.</span>`;
+  $('names').querySelectorAll('button').forEach(b=>b.onclick=()=>choose(b.textContent));
+  return m;
+}
+$('q').addEventListener('input',e=>{const m=list(e.target.value); if(m.length===1&&e.target.value.trim()) render(m[0],true);});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const m=list(e.target.value); if(m.length) choose(m[0]);}});
+// coordinator table
+const order=Object.keys(D.t).sort((a,b)=>{const A=D.t[a],B=D.t[b];const fa=A.f==='У'?0:+A.f,fb=B.f==='У'?0:+B.f;return fa-fb||A.r-B.r});
+const waveOf={};for(const n in D.pl)for(const w in D.pl[n].w)for(const z of D.pl[n].w[w])waveOf[z[2]]=w;
+let c='';
+for(const w of ["1","2","3"]){
+  c+=`<h3>${WAVES[w].h}</h3><table><tr><th>Цель</th><th>Млн</th><th>Добивает</th><th>Ломки</th><th>Ломают</th></tr>`;
+  for(const t of order.filter(t=>waveOf[t]===w)){const T=D.t[t];
+    c+=`<tr><td>${esc(t)}</td><td>${T.p}</td><td>${esc(T.fin)}</td><td>${T.k||'—'}</td><td>${T.brk.map(b=>esc(b[0])+' ('+b[1]+')').join(', ')||'—'}</td></tr>`;}
+  c+='</table>';
+}
+$('coord').innerHTML=c+'<p>Без назначения: Надзиратели Кр2#1 Руслан и Кр3#1 Dominic Toretto — их бить остатком атак.</p>';
+let start=decodeURIComponent(location.hash.slice(1));
+if(!D.pl[start]){try{start=localStorage.getItem('siege-nick')}catch(e){start=null}}
+list(''); if(start&&D.pl[start]){$('q').value=start;list(start);render(start,false);}
+})();
+</script>
+</body>
+</html>
