@@ -197,10 +197,10 @@ function use(p,sq){const s=p.sq.find(z=>z[0]===sq);
 const me=(p,sq)=>p.n+' о'+sq;
 function who(nm,p,sq){return nm===me(p,sq)?'<b>ты</b>':esc(nm);}
 function queue(T,p,sq){
-  if(!T.q||!T.k)return '';
+  if(!T.q)return '';
   return `<ol class="queue">`+T.q.map((h,i)=>{const mine=h[1]===me(p,sq)||h[0].some(b=>b[0]===me(p,sq));
     const br=h[0].map(b=>`${who(b[0],p,sq)} проигрывает ${b[1]} ${plural(b[1],'раз','раза','раз')}`).join(', потом ');
-    return `<li class="${mine?'mine':''}"><span class="tm">с ${h[2]}</span><span>Сердце ${i+1}: ${br}, затем добивает ${who(h[1],p,sq)}</span></li>`}).join('')+`</ol>`;
+    return `<li class="${mine?'mine':''}"><span class="tm">с ${h[2]}</span><span>Сердце ${i+1}: ${br?br+', затем добивает':'бьёт'} ${who(h[1],p,sq)}</span></li>`}).join('')+`</ol>`;
 }
 function task(p,sq,a,t,x,hh){
   const T=D.t[t], where=`их ${FN[T.f]}, место ${T.r}, ${T.p} млн`, hearts='♥'.repeat(T.h);
@@ -212,7 +212,7 @@ function task(p,sq,a,t,x,hh){
   const split=T.fh&&T.fh.length>1;
   if(a==="fin"){
     let how = x===0
-      ? `Она слабее тебя — бей сразу. Одна атака снимает одно сердце: <b>${T.h} ${plural(T.h,'атака','атаки','атак')}</b>.`
+      ? `Она слабее тебя — бей без ломки. Одна атака снимает одно сердце: <b>${hh} ${plural(hh,'атака','атаки','атак')}</b>. Атаки приходят постепенно (3 в 00:00, дальше +1 каждые 2 часа), поэтому по времени так:`
       : `Она сильнее тебя, поэтому сначала её ломают: перед каждым твоим ударом другие отряды проигрывают ей ${x} ${plural(x,'раз','раза','раз')} подряд, её мораль падает до ${MOR[x]}%. Как только ломатель написал в чате «готово» — бей сразу, этим отрядом. Сердце снято, мораль у неё снова 100%, ломают следующее. Ты бьёшь <b>${hh} ${plural(hh,'раз','раза','раз')}</b>`+(split?`, остальные сердца снимает ${esc(T.fh.filter(f=>f[0]!==me(p,sq)).map(f=>f[0]).join(', '))}.`:'.')+` Очередь:`;
     const mates=queue(T,p,sq)+(x?`<p class="note2">Время — когда у всех в строке накопится нужное число атак. Если сердце снимет кто-то вне очереди, ломку этого сердца повторяют.</p>`:'');
     return `<div class="task fin"><span class="verb">Добиваешь</span><span class="target">${esc(T.n)}</span>
